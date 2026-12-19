@@ -47,3 +47,11 @@ burritobison/**
 gba/
 gba/**
 
+# Oversized Henry Stickmin Flash Games (>25 MiB)
+infiltratingtheairship/
+infiltratingtheairship/**
+fleeingthecomplex/
+fleeingthecomplex/**
+completingthemission/
+completingthemission/**
+
