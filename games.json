@@ -6,6 +6,13 @@
     "directory": "deal",
     "recommended": "1"
   },
+        {
+    "name": "Super Mario 64",
+    "directory": "sm64-online",
+    "image": "logo.jpg",
+    "recommended": "1"
+  },
+
 {
     "name": "Soccer Skills",
     "image": "cover.svg",
