@@ -1,11 +1,14 @@
 <!DOCTYPE html>
 <html class="sl-theme-dark" lang="en">
   <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+
     <!-- initialize externals -->
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.0/jquery.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/js-cookie@3.0.5/dist/js.cookie.min.js"></script>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@shoelace-style/shoelace@2.9.0/cdn/themes/dark.css" />
-    <script type="module" src="https://cdn.jsdelivr.net/npm/@shoelace-style/shoelace@2.9.0/cdn/shoelace-autoloader.js"></script>
+    <script src="https://googleapis.com"></script>
+    <script src="https://jsdelivr.net"></script>
+    <link rel="stylesheet" href="https://jsdelivr.net" />
+    <script type="module" src="https://jsdelivr.net"></script>
 
     <!-- initialize my stuff -->
     <script src="/js/all.js"></script>
@@ -18,15 +21,12 @@
     <!-- seo + other things -->
     <title>Jupiter</title>
     <link rel="icon" href="/favicon.ico" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
   </head>
 
   <alerts>
     <sl-dialog label="Welcome to Jupiter!" class="dialog-width" style="--width: 50vw; display:none;">
       Welcome to <strong>Jupiter</strong>! Enjoy hundreds of browser games with built-in save backups and tab cloaking.
       <br><br>
-      Want to transfer your progress from another site? Use the <strong>Transfer Data</strong> tool in the footer!
-      <br>
       Check out <strong>Settings</strong> in the top bar to switch themes or disguise your browser tab.
       <sl-button slot="footer" variant="neutral">Let's Play</sl-button>
     </sl-dialog>
@@ -36,23 +36,16 @@
     <header>
       <a href="/index.html">Home</a>
       <a href="/projects.html">Games</a>
-      <a href="/bookmarklets.html">Bookmarklets</a>
       <a href="/settings.html">Settings</a>
       <a id="blank" href="#">Open Blank</a>
-      <a href="/about.html">About</a>
+      <a href="https://forms.gle/Uc1enMZtbVKBz9Ve6" target="_blank">Request a Game</a>
+      <a href="https://ixl.com" class="panic-btn">Panic Button</a>
     </header>
 
     <main id="main" class="noscroll">
       <h1 class="hero-title">jupiter.</h1>
       <p id="randomquote" onclick="location.reload()" title="Click for a new quote">...</p>
-      <a href="/projects.html" class="hero-cta">Explore Games →</a>
+      <a href="/projects.html" class="hero-cta">Explore Games &rarr;</a>
     </main>
-
-    <footer class="noscroll">
-      <a href="https://github.com" target="_blank">GitHub</a>
-      <a id="panicmode" style="cursor: pointer;">Panic Mode</a>
-      <a href="/transfer.html">Transfer Data</a>
-      <a href="/suggest.html">Request a Game</a>
-    </footer>
   </body>
 </html>
