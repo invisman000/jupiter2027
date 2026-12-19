@@ -58,3 +58,6 @@ funnymadracing/
 funnymadracing/**
 
 **/*.unityweb
+**/*.data
+**/*.data.gz
+**/*.data.br
