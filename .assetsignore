@@ -61,3 +61,8 @@ funnymadracing/**
 **/*.data
 **/*.data.gz
 **/*.data.br
+
+adventure-capitalist/
+adventure-capitalist/**
+**/Release/*.js
+
