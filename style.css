@@ -1,23 +1,25 @@
-@import url('https://fonts.googleapis.com/css2?family=Prompt:wght@300&display=swap');
+@import url('https://googleapis.com');
+
 @keyframes loadInAnimation {
   0% {
     opacity: 0;
+    transform: translateY(8px);
   }
   100% {
-    opacity: 100;
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 
 * {
-  transition-duration: 0.5s;
+  transition: background-color 0.25s ease, transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease, color 0.22s ease;
   outline: none;
-  border: none;
   box-sizing: border-box;
-  align-content: center;
   text-align: center;
-  font-family: 'Prompt', sans-serif;
+  font-family: 'Space Grotesk', sans-serif;
   color: var(--textcolor);
 }
+
 body {
   margin: 0;
   padding: 0;
@@ -27,169 +29,229 @@ body {
   background-repeat: no-repeat;
   background-size: cover;
   background-attachment: fixed;
+  min-height: 100vh;
 }
+
+/* Floating Glass Pill Navbar & Footer */
 header,
 footer {
   background-color: var(--uibg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
   display: flex;
-  padding: 0.7rem;
-  width: 100%;
-  z-index: 1;
+  flex-wrap: wrap;
+  padding: 0.75rem 1.5rem;
+  z-index: 100;
   justify-content: center;
+  align-items: center;
+  gap: 1.5rem;
 }
+
 header {
-  top: 0;
-  border-radius: 0 0 20px 20px;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(92%, 860px);
+  border-radius: 999px;
   position: fixed;
-  box-shadow: 0 5px 10px var(--uibg);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
 }
+
 footer.noscroll {
   position: fixed;
-  overflow: hidden;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(92%, 860px);
+  border-radius: 999px;
 }
-footer {
-  bottom: 0;
-  border-radius: 20px 20px 0 0;
-  box-shadow: 0 -5px 10px var(--uibg);
+
+footer:not(.noscroll) {
+  margin: 4rem auto 1.5rem auto;
+  width: min(92%, 860px);
+  border-radius: 999px;
 }
+
 footer a,
 footer a:visited,
 header a,
 header a:visited {
-  text-align: center;
-  font-weight: 700;
+  font-weight: 600;
+  font-size: 15px;
   text-decoration: none;
-  margin-right: 2rem;
-  margin-left: 1rem;
+  margin: 0;
+  opacity: 0.85;
 }
 
 footer a:hover,
 header a:hover {
-  text-shadow: 2px 2px 6px var(--textcolor);
+  opacity: 1;
+  color: var(--accent, #e59a54);
+  text-shadow: 0 0 12px var(--accent-glow, rgba(229, 154, 84, 0.4));
 }
+
 main {
-  animation: 1.25s ease-in-out 0s 1 loadInAnimation;
+  animation: 0.7s ease-out 0s 1 loadInAnimation;
   align-items: center;
   flex-direction: column;
   display: flex;
-  min-height: calc(100vh - (2 * 0.7rem));
-  gap: 0;
-  flex-wrap: wrap;
+  min-height: 100vh;
   margin: auto;
-  margin-top: 4rem;
-  width: 90%;
+  padding-top: 6rem;
+  padding-bottom: 5rem;
+  width: min(94%, 1320px);
 }
+
 main#main.noscroll {
   justify-content: center;
+  padding-top: 0;
+  padding-bottom: 0;
 }
-h1,
-h2,
-h3,
-p,
-a,
-label {
+
+h1, h2, h3, p, a, label {
   margin: 0;
   padding: 0;
-  text-shadow: var(--shadow);
 }
-.samerow {
-  display: flex;
-  justify-content: center;
-  gap: 0;
-  flex-wrap: wrap;
+
+.hero-title {
+  font-size: clamp(3.5rem, 8vw, 5.5rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  background: linear-gradient(135deg, #ffffff 25%, #f3c18c 65%, #d97c43 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 6px 24px rgba(229, 154, 84, 0.25));
 }
-h1 {
-  font-size: 60px;
+
+#randomquote {
+  font-size: 1.1rem;
+  color: var(--accent, #e59a54);
+  opacity: 0.9;
+  margin-top: 0.35rem;
+  margin-bottom: 1.5rem;
+  cursor: pointer;
+  user-select: none;
 }
 
 h2 {
-  font-size: 40px;
+  font-size: 1.85rem;
+  font-weight: 700;
+  margin-top: 2rem;
+  margin-bottom: 0.75rem;
+  letter-spacing: -0.02em;
 }
+
 h3 {
-  font-size: 20px;
+  font-size: 1.25rem;
 }
+
 p, a {
   font-size: 16px;
 }
 
+.samerow {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+/* Modern Pill Buttons */
 button, input#websubmit.submit, input[type=submit] {
   cursor: pointer;
   background-color: var(--inputbg);
-  border-color: var(--inputborder);
-  border-width: 3px;
-  border-radius: 10px;
-  border-style: solid;
-  padding: 7px;
-  margin-left: 20px;
-  margin-right: 20px;
-  margin: 10px;
+  border: 1px solid var(--inputborder);
+  border-radius: 999px;
+  padding: 10px 22px;
+  margin: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
 }
 
 button:hover, input#websubmit.submit:hover, input[type=submit]:hover {
-  filter: brightness(80%);
-  transform: scale(1.07);
+  border-color: var(--accent, #e59a54);
+  box-shadow: 0 0 18px var(--accent-glow, rgba(229, 154, 84, 0.35));
+  transform: translateY(-2px);
+}
+
+/* Hero Action Buttons on Home */
+.hero-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: linear-gradient(135deg, #e59a54, #c86d44);
+  color: #0b0a10 !important;
+  font-weight: 700;
+  font-size: 1.05rem;
+  padding: 14px 32px;
+  border-radius: 999px;
+  text-decoration: none;
+  box-shadow: 0 8px 25px rgba(229, 154, 84, 0.35);
+  margin-top: 0.5rem;
+}
+
+.hero-cta:hover {
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: 0 12px 32px rgba(229, 154, 84, 0.55);
 }
 
 img {
   width: 100%;
   aspect-ratio: auto;
   user-select: none;
-  filter: drop-shadow(var(--shadow));
-  image-rendering: pixelated;
 }
 
-.img-container a {
-  width: 100%;
-}
-
-.img-container {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-direction: row;
-  gap: 0;
-  flex-wrap: wrap;
-  width: 6%;
-  aspect-ratio: 1 / 1;
-  margin: 2%;
-}
-
+/* Modern Game Cards */
 .game, .suggest {
-  width: 15%;
-  border-radius: 20px;
+  width: 185px;
+  border-radius: 18px;
   display: inline-block;
+  vertical-align: top;
   background-color: var(--uibg);
-  margin: 15px;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  margin: 10px;
+  padding: 8px;
   cursor: pointer;
-  box-shadow: 0px 0px 5px 5px var(--uibg);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
 }
 
 .game:hover, .suggest:hover {
-  transform: scale(1.1);
-  filter: brightness(85%);
-  box-shadow: 0px 0px 5px 5px var(--uibg);
+  transform: translateY(-6px) scale(1.03);
+  border-color: var(--accent, #e59a54);
+  box-shadow: 0 12px 28px var(--accent-glow, rgba(229, 154, 84, 0.35));
 }
 
 .game h1, .suggest h1 {
-  font-size: 12px;
+  font-size: 13px;
+  font-weight: 600;
   float: right;
-  margin-right: 10px;
-  margin-top: 3px;
-  margin-bottom: 3px;
+  margin-right: 6px;
+  margin-top: 8px;
+  margin-bottom: 4px;
+  max-width: 78%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .game img, .suggest img {
   width: 100%;
-  border-radius: 20px;
+  border-radius: 12px;
   aspect-ratio: 1 / 1;
+  object-fit: cover;
 }
 
 img.star {
   float: left;
-  width: 10%;
-  margin-top: 3px;
-  margin-bottom: 3px;
-  margin-left: 10px;
+  width: 18px;
+  height: 18px;
+  margin-top: 7px;
+  margin-bottom: 4px;
+  margin-left: 6px;
 }
 
 #noscroll {
@@ -200,72 +262,70 @@ img.star {
 #games,
 #pinned {
   width: 100%;
+  display: flex;
+  flex-wrap: wrap;
   justify-content: center;
 }
 
-a {
+/* Sleek Search Bar */
+input[type="text"], #gamesearch {
+  width: min(90%, 540px);
+  background-color: var(--inputbg);
   font-size: 16px;
+  padding: 14px 24px;
+  text-align: center;
+  border-radius: 999px;
+  margin: 12px auto;
+  border: 1px solid var(--inputborder);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
 }
 
-input[type="text"] {
-  width: 50%;
-  background-color: var(--inputbg);
-  box-sizing: border-box;
-  font-size: 20px;
-  padding: 0.8% 0.8%;
-  text-align: center;
-  border-radius: 5px;
-  outline: none;
-  margin: 10px;
-  border: 2px solid var(--inputborder);
-  border-radius: 5px;
-  transition: opacity 0.25s ease-in-out;
-  opacity: 100%;
+input[type="text"]:focus, #gamesearch:focus {
+  border-color: var(--accent, #e59a54);
+  box-shadow: 0 0 20px var(--accent-glow, rgba(229, 154, 84, 0.35));
 }
-input[type=text]:hover {
-  opacity: 80%;
-}
+
 ::placeholder {
   color: var(--textcolor);
-  opacity: 0.4; /* Firefox */
+  opacity: 0.45;
 }
 
 .bookmarkletdiv {
   width: 30%;
   background-color: var(--uibg);
-  box-shadow: 0px 0px 5px 5px var(--uibg);
-  padding: 5px;
-  margin: 15px;
-  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 16px;
+  margin: 12px;
+  border-radius: 18px;
   display: inline-block;
 }
 
 .bookmarkletdiv a {
-  font-size: 30px;
+  font-size: 22px;
+  font-weight: 700;
 }
 
 form {
   width: 100%;
 }
+
 .samerow.themebtns {
   width: 70%;
 }
 
 select {
-  border-radius: 5px;
+  border-radius: 999px;
   background-color: var(--inputbg);
-  border-color: var(--inputborder);
-  border-width: 5px;
-  border-radius: 10px;
-  border-style: solid;
-  padding: 0.5% 0.5%;
-  margin: 0.25%;
+  border: 1px solid var(--inputborder);
+  padding: 8px 18px;
+  margin: 4px;
 }
 
 gameframe {
   width: 100vw;
   height: 90vh;
 }
+
 gameframe iframe {
   width: 100%;
   height: 100%;
@@ -283,21 +343,23 @@ sl-icon-button {
 
 h3#gametitle {
   font-size: 2rem;
-}thumb.png
+}
 
 .img-credits {
   height: 40vh;
   width: auto;
-  box-shadow: 0px 0px 20px rgba(255, 255, 255, 0.555)
+  box-shadow: 0px 0px 20px rgba(255, 255, 255, 0.35);
 }
 
 label {
-  font-size: 20px;
+  font-size: 18px;
   padding-left: 5px;
 }
+
 .avatar {
   margin: 5px;
 }
+
 #bgimg {
   width: 30vw;
   font-size: 16px;
