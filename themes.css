@@ -1,90 +1,58 @@
 body {
-    --inputbg: #171522;
+    --inputbg: rgba(23, 21, 34, 0.85);
     --inputborder: #3a2e42;
     --uibg: rgba(20, 18, 30, 0.78);
     --textcolor: #f5f3f7;
     --accent: #e59a54;
     --accent-glow: rgba(229, 154, 84, 0.35);
-    --bg: radial-gradient(circle at 50% 0%, #2b1b2e 0%, #11101b 55%, #08080e 100%);
+    --bg: linear-gradient(to bottom, rgba(11, 10, 18, 0.72), rgba(7, 7, 12, 0.88)), url("/jupiter-bg.png");
     --shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
 }
-body[theme=custom] {
-    --inputbg: #1f1b2e;
-    --inputborder: #e59a54;
-    --uibg: rgba(24, 21, 36, 0.8);
-    --textcolor: #fff;
-    --accent: #e59a54;
-    --accent-glow: rgba(229, 154, 84, 0.35);
-    --bg: #0c0b12;
-}
+
+/* 1. Jupiter (Default Theme with subtle telescope photo) */
 body[theme=main] {
-    --inputbg: #1a1726;
+    --inputbg: rgba(26, 23, 38, 0.85);
     --inputborder: #4a3548;
     --uibg: rgba(22, 19, 33, 0.78);
     --textcolor: #f7f4f0;
     --accent: #e59a54;
     --accent-glow: rgba(229, 154, 84, 0.35);
-    --bg: radial-gradient(circle at 50% -10%, #3b2333 0%, #141220 50%, #09080f 100%);
+    --bg: linear-gradient(to bottom, rgba(15, 13, 24, 0.68), rgba(8, 8, 14, 0.88)), url("/jupiter-bg.png");
     --shadow: 0 4px 24px rgba(0, 0, 0, 0.6);
 }
+
+/* 2. Light Theme */
 body[theme=light] {
     --inputbg: #e2e2e8;
     --inputborder: #c5c5d0;
-    --uibg: rgba(235, 235, 240, 0.85);
+    --uibg: rgba(235, 235, 240, 0.88);
     --textcolor: #18181f;
     --accent: #c9752c;
     --accent-glow: rgba(201, 117, 44, 0.25);
     --bg: #f0f0f5;
+    --shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
 }
+
+/* 3. Dark Theme */
 body[theme=dark] {
     --inputbg: #1e1e22;
     --inputborder: #33333a;
     --uibg: rgba(24, 24, 28, 0.85);
-    --textcolor: #fff;
+    --textcolor: #ffffff;
     --accent: #e59a54;
     --accent-glow: rgba(229, 154, 84, 0.25);
     --bg: #0a0a0c;
+    --shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
 }
-body[theme=egamepass] {
-    --inputbg: #4f6ed1;
-    --inputborder: #5586e0;
-    --uibg: #185494;
-    --textcolor: #a7d3ff;
-    --accent: #a7d3ff;
-    --bg: #16416f;
-}
-body[theme=cools1te] {
-    --inputbg: #a134dc;
-    --inputborder: #b153e3;
-    --uibg: #ab28cf;
-    --textcolor: #d3a4fa;
-    --accent: #d3a4fa;
-    --bg: #8e14af;
-}
-body[theme=sunset] {
-    --inputbg: #537294;
-    --inputborder: #30719c;
-    --uibg: #2a7491;
-    --textcolor: #fff;
-    --accent: #ffd1a3;
-    --bg: url("themebgs/sunset_theme.jpg"), rgb(59, 67, 78);
-    --shadow: 0px 0px 2px #a5dcf5;
-}
-body[theme=mountains] {
-    --inputbg: #d37f7f;
-    --inputborder: #e28a8a;
-    --uibg: #d38493;
-    --textcolor: #fff;
-    --accent: #ffe0e0;
-    --bg: url("themebgs/mountains_theme.jpg"), #bf7483;
-    --shadow: 0px 0px 4px #bba29b;
-}
-body[theme=vaporwave] {
-    --inputbg: #4b2d64;
-    --inputborder: #74568d;
-    --uibg: #51166d;
-    --textcolor: #fff;
-    --accent: #ff71ce;
-    --bg: url("themebgs/vaporwave_theme.jpg"), #61437a;
-    --shadow: 0px 0px 4px #000000;
+
+/* 4. Christmas Theme */
+body[theme=christmas] {
+    --inputbg: #143625;
+    --inputborder: #c93b3b;
+    --uibg: rgba(16, 42, 29, 0.85);
+    --textcolor: #fffaf0;
+    --accent: #ff5252;
+    --accent-glow: rgba(255, 82, 82, 0.4);
+    --bg: radial-gradient(circle at 50% 0%, #26593e 0%, #0e291c 60%, #07170f 100%);
+    --shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
 }
