@@ -45,14 +45,28 @@ body[theme=dark] {
     --shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
 }
 
-/* 4. Christmas Theme */
 body[theme=christmas] {
-    --inputbg: #143625;
-    --inputborder: #c93b3b;
-    --uibg: rgba(16, 42, 29, 0.85);
-    --textcolor: #fffaf0;
-    --accent: #ff5252;
-    --accent-glow: rgba(255, 82, 82, 0.4);
-    --bg: radial-gradient(circle at 50% 0%, #26593e 0%, #0e291c 60%, #07170f 100%);
-    --shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+  /* Richer Festive Red & Gold Palette */
+  --input-bg: #2b0b0e;
+  --input-border: #e63946;
+  --ui-bg: rgba(43, 10, 14, 0.85);
+  --text-color: #fffaf0;
+  --accent: #ff2a2a;
+  --accent-glow: rgba(255, 42, 42, 0.55);
+  --gold-accent: #ffd166;
+  --shadow: 0 4px 25px rgba(201, 24, 74, 0.45);
+
+  /* Layered Background: Dancing Santa GIF over Festive Red/Green Gradient */
+  background-color: #140507;
+  background-image: 
+    url('https://tenor.com/view/santa-claus-twerk-gif-23949709'), /* Replace with your preferred twerking Santa GIF URL */
+    radial-gradient(circle at 50% 0%, #7a151b 0%, #3d090d 45%, #0e291c 80%, #07170f 100%);
+  background-position: bottom right, center;
+  background-repeat: no-repeat, no-repeat;
+  background-size: 280px auto, cover;
+  background-attachment: fixed;
+
+  color: var(--text-color);
+}
+
 }
