@@ -25,34 +25,7 @@
     <!-- seo + other things -->
     <title>Games | Jupiter</title>
     <link rel="icon" href="/favicon.ico" />
-
-    <!-- toastify -->
-    <script>
-      document.addEventListener("DOMContentLoaded", function () {
-        setTimeout(() => {
-          const container = document.querySelector("alerts");
-          const safemodealert = container.querySelector(`sl-alert.safemodeinfo`);
-          const tooltip = document.querySelector('.manual-tooltip');
-          if (Math.random() < 0.33 && safemodealert) {
-            safemodealert.toast();
-          } else if (Math.random() < 0.5 && tooltip) {
-            tooltip.open = !tooltip.open;
-            setTimeout(() => {
-              tooltip.open = !tooltip.open;
-            }, 5000);
-          }
-        }, 500);
-      });
-    </script>
   </head>
-
-  <alerts>
-    <sl-alert class="safemodeinfo" variant="primary" duration="6000" closable>
-      <sl-icon slot="icon" name="info-circle"></sl-icon>
-      <strong>Pro Tip:</strong><br />
-      Type "safemode" while in any game to jump to Google. Customize this in Settings.
-    </sl-alert>
-  </alerts>
 
   <body>
     <header>
@@ -60,7 +33,7 @@
       <a href="/projects.html">Games</a>
       <a href="/settings.html">Settings</a>
       <a id="blank" href="#">Open Blank</a>
-      <a href="https://forms.gle" target="_blank">Request a Game</a>
+      <a href="https://forms.gle/Uc1enMZtbVKBz9Ve6" target="_blank">Request a Game</a>
       <a href="https://ixl.com" class="panic-btn">Panic Button</a>
     </header>
 
@@ -71,9 +44,7 @@
       <div class="samerow">
         <button id="random" onclick="selectRandomGame()">🎲 Random Game</button>
         <button id="recommend" onclick="recommendedGames()">⭐ Recommended</button>
-        <sl-tooltip content="Download your save file so you never lose your progress." trigger="manual" class="manual-tooltip">
-          <button onclick="downloadMainSave()">💾 Download Save</button>
-        </sl-tooltip>
+        <button onclick="downloadMainSave()">💾 Download Save</button>
         <button id="upload" onclick="uploadMainSave()">📂 Upload Save</button>
       </div>
 
