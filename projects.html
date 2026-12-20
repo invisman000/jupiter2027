@@ -33,9 +33,9 @@
           const container = document.querySelector("alerts");
           const safemodealert = container.querySelector(`sl-alert.safemodeinfo`);
           const tooltip = document.querySelector('.manual-tooltip');
-          if (Math.random() < 0.33) {
+          if (Math.random() < 0.33 && safemodealert) {
             safemodealert.toast();
-          } else if (Math.random() < 0.5) {
+          } else if (Math.random() < 0.5 && tooltip) {
             tooltip.open = !tooltip.open;
             setTimeout(() => {
               tooltip.open = !tooltip.open;
@@ -60,7 +60,7 @@
       <a href="/projects.html">Games</a>
       <a href="/settings.html">Settings</a>
       <a id="blank" href="#">Open Blank</a>
-      <a href="https://forms.gle/Uc1enMZtbVKBz9Ve6" target="_blank">Request a Game</a>
+      <a href="https://forms.gle" target="_blank">Request a Game</a>
       <a href="https://ixl.com" class="panic-btn">Panic Button</a>
     </header>
 
@@ -83,7 +83,7 @@
 
       <h2>All Games</h2>
       <div id="games">
-        <a href="https://forms.gle/Uc1enMZtbVKBz9Ve6" target="_blank">
+        <a href="https://forms.gle" target="_blank">
           <div class="suggest">
             <img src="img/addlink.svg" alt="Add Game logo" style="filter: invert(1); padding: 24px;" />
             <h1>Suggest a game!</h1>
